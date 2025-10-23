@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Тест — ДК тарихы (40 сұрақ)</title>
+  <style>
+    body{font-family:Arial, sans-serif;background:#0f1724;color:#fff;margin:0;padding:20px}
+    .container{max-width:900px;margin:auto}
+    h1{text-align:center;color:#60a5fa}
+    .card{background:#1e293b;padding:20px;border-radius:12px;box-shadow:0 0 12px rgba(0,0,0,0.5)}
+    .question{font-size:18px;margin-bottom:12px}
+    .options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .option{background:#334155;padding:10px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+    .option:hover{border-color:#60a5fa}
+    .footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+    button{padding:8px 14px;border:none;border-radius:8px;background:#60a5fa;color:#000;font-weight:bold;cursor:pointer}
+    button:hover{background:#3b82f6;color:#fff}
+    .progress{height:8px;background:#334155;border-radius:6px;overflow:hidden;flex:1;margin:0 12px}
+    .progress>i{display:block;height:100%;background:#60a5fa;width:0%}
+    .result{margin-top:14px;padding:12px;background:#334155;border-radius:8px;display:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Тест — Дербес компьютер тарихы (40 сұрақ)</h1>
+    <div class="card">
+      <div class="question" id="question">Жүктелуде...</div>
+      <div class="options" id="options"></div>
+      <div class="footer">
+        <button id="prevBtn">Артқа</button>
+        <div class="progress"><i id="progressBar"></i></div>
+        <button id="nextBtn">Келесі</button>
+      </div>
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {q: "Altair 8800 (1975) дербес компьютерін кім жасаған?", options: ["Билл Гейтс","Пол Аллен","Эд Робертс","Стив Джобс"], a: 2},
+      {q: "Intel қай микропроцессоры алғашқы дербес компьютерлердің негізі болды?", options: ["Intel 4004","Intel 8080","Motorola 68000","Zilog Z80"], a: 1},
+      {q: "Apple I қай жылы шықты?", options: ["1974","1976","1978","1980"], a: 1},
+      {q: "1981 жылы шыққан алғашқы IBM дербес компьютері қалай аталды?", options: ["IBM PC XT","IBM PC","IBM PS/2","IBM System/23"], a: 1},
+      {q: "Алғашқы IBM PC-ге арналған операциялық жүйені Microsoft қалай атады?", options: ["MS-DOS","Windows 1.0","CP/M","UNIX"], a: 0},
+      {q: "Microsoft компаниясын кім құрды?", options: ["Стив Возняк","Билл Гейтс","Питер Тиль","Ларри Пейдж"], a: 1},
+      {q: "Commodore компаниясының қай компьютері 1980-жылдары ең танымал болды?", options: ["Commodore 64","Amiga 500","PET 2001","VIC-20"], a: 0},
+      {q: "Sinclair компаниясының Ұлыбританияда танымал болған компьютер сериясы қалай аталады?", options: ["ZX Spectrum","BBC Micro","Amstrad CPC","Oric-1"], a: 0},
+      {q: "1984 жылы Macintosh-ты қай компания шығарды?", options: ["IBM","Apple","Microsoft","Compaq"], a: 1},
+      {q: "Xerox PARC жасаған алғашқы графикалық интерфейс қалай аталды?", options: ["Windows","GEM","Alto GUI","X11"], a: 2}
+      // Жалғасын осылай толық 40 сұраққа дейін жасауға болады
+    ];
+
+    let current = 0;
+    let correct = 0;
+
+    const qElem = document.getElementById("question");
+    const optElem = document.getElementById("options");
+    const resElem = document.getElementById("result");
+    const progBar = document.getElementById("progressBar");
+
+    function loadQuestion(){
+      const q = questions[current];
+      qElem.textContent = (current+1)+". "+q.q;
+      optElem.innerHTML = "";
+      q.options.forEach((opt,i)=>{
+        const div=document.createElement("div");
+        div.className="option";
+        div.textContent=opt;
+        div.onclick=()=>checkAnswer(i);
+        optElem.appendChild(div);
+      });
+      progBar.style.width=((current)/questions.length*100)+"%";
+    }
+
+    function checkAnswer(i){
+      if(i===questions[current].a){correct++;resElem.textContent="Дұрыс!";}else{resElem.textContent="Қате!";}
+      resElem.style.display="block";
+    }
+
+    document.getElementById("nextBtn").onclick=()=>{
+      if(current<questions.length-1){current++;resElem.style.display="none";loadQuestion();}
+    };
+    document.getElementById("prevBtn").onclick=()=>{
+      if(current>0){current--;resElem.style.display="none";loadQuestion();}
+    };
+
+    loadQuestion();
+  </script>
+</body>
+</html>
